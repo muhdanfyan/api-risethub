@@ -12,14 +12,14 @@ type Course struct {
 	UpdatedAt time.Time      `json:"updated_at"`
 	DeletedAt gorm.DeletedAt `gorm:"index" json:"-"`
 
-	Title         string  `gorm:"not null" json:"title"`
-	Slug          string  `gorm:"uniqueIndex;not null" json:"slug"`
+	Title         string  `gorm:"type:varchar(255);not null" json:"title"`
+	Slug          string  `gorm:"type:varchar(255);uniqueIndex;not null" json:"slug"`
 	Description   string  `gorm:"type:text" json:"description"`
-	ThumbnailURL  string  `json:"thumbnail_url"`
+	ThumbnailURL  string  `gorm:"type:varchar(500)" json:"thumbnail_url"`
 	Price         float64 `gorm:"default:0" json:"price"`
 	IsFree        bool    `gorm:"default:true" json:"is_free"`
-	Category      string  `json:"category"`
-	Level         string  `json:"level"` // beginner, intermediate, advanced
+	Category      string  `gorm:"type:varchar(100)" json:"category"`
+	Level         string  `gorm:"type:varchar(50)" json:"level"` // beginner, intermediate, advanced
 	Rating        float64 `gorm:"default:0" json:"rating"`
 	TotalStudents int     `gorm:"default:0" json:"total_students"`
 	DurationHours int     `json:"duration_hours"`

@@ -12,11 +12,11 @@ type User struct {
 	UpdatedAt time.Time      `json:"updated_at"`
 	DeletedAt gorm.DeletedAt `gorm:"index" json:"-"`
 
-	Email     string `gorm:"uniqueIndex;not null" json:"email"`
-	Password  string `gorm:"not null" json:"-"`
-	FullName  string `gorm:"not null" json:"full_name"`
-	Role      string `gorm:"default:student" json:"role"` // student, researcher, admin
-	AvatarURL string `json:"avatar_url"`
+	Email     string `gorm:"type:varchar(255);uniqueIndex;not null" json:"email"`
+	Password  string `gorm:"type:varchar(255);not null" json:"-"`
+	FullName  string `gorm:"type:varchar(255);not null" json:"full_name"`
+	Role      string `gorm:"type:varchar(50);default:student" json:"role"` // student, researcher, admin
+	AvatarURL string `gorm:"type:varchar(500)" json:"avatar_url"`
 }
 
 type UserRegisterInput struct {
